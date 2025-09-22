@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI</title>
+</head>
+<body>
+  <header>
+    <h1>BMI Calculator</h1>
+  </header>
+  <!-- <img src="https://media2.giphy.com/media/S5clWg4493bekgCdac/giphy.gif" alt=""> -->
+    <div class="row">
+        <img src="https://media2.giphy.com/media/S5clWg4493bekgCdac/giphy.gif" alt="">
+
+      <div class="col">
+        <h1>Calculate Your BMI</h1>
+        <label for="">Weight(kg)<br>
+          <input id="ip1" type="number" placeholder="Enter your weight"><br>
+        </label>
+        <label for="">Height(cm)<br>
+          <input id="ip2" type="number" placeholder="Enter your height"><br>
+        </label>
+         <button onclick="getBmi()">Calculate BMI</button>
+          <button id="b1" onclick="reset()">Reset</button>
+          <div class="output" id="result"></div>
+          </div>
+    </div>
+    <script>
+      function getBmi(){
+                let doc=document.getElementById("ip1").value
+        console.log(doc);
+        let doc1=document.getElementById("ip2").value
+        console.log(doc1);
+        let rst=(doc/(doc1**2)*10000)
+        console.log(rst);
+        if(rst<18.5) {
+          document.getElementById("result").innerHTML=`<p><span>BMI:</span> ${rst}</p> <p>You have an under weight.</p>`
+        }
+        else if (rst>=18.5&&rst<24.9) {
+          document.getElementById("result").innerHTML=`<p><span>BMI:</span> ${rst}</p> <p>You have a normal weight</p>`
+        }
+        else {
+          document.getElementById("result").innerHTML=`<p><span>BMI:</span> ${rst}</p> <p>You have an over weight</p>`       
+        }
+      }
+      function reset(){
+        document.getElementById("ip1").value=""
+        document.getElementById("ip2").value=""
+      }
+    </script>
+    <style>
+      *{
+        padding: 0;
+        margin: 0;
+      }
+      header{
+        height: 50px;
+        background-color: black;
+        color:white;
+      }
+      body{
+        background-image: url(https://onlinegiftools.com/images/examples-onlinegiftools/ordered-colors.gif);
+      }
+      h1{
+        text-align: center;
+      }
+      img{
+        margin: 30px 10px;
+      }
+      .row{
+        width: 60%;
+        height: 450px;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 80px 285px;   
+        border-radius: 15px;
+      }
+      input{
+        width: 350px;
+        padding: 10px;
+        margin: 10px;
+      }
+      button{
+        background-color: rgb(65, 144, 200);
+        padding: 10px;
+        width: 190px;
+        border-color: rgb(65, 144, 200);
+        border-radius: 5px;
+        margin: 9px 3px;
+      }
+      #b1{
+        background-color: rgb(169, 165, 165);
+        border-color: rgb(169, 165, 165);
+      }
+      #result{
+        padding: 10px; 
+        margin-left: 19px;
+        p{
+          margin-top: 10px;
+        }
+      } 
+       span{
+        font-weight: bolder;
+       }
+    </style>
+</body>
+</html>
